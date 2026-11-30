@@ -66,7 +66,7 @@ The bridge serves the application-type schema over HTTP so DIAL can discover the
 GET /v1/configuration-support/application-schema
 ```
 
-The response is the contents of [`application_schema.json`](../src/dial_openapi_to_mcp/application_schema.json) as `application/json`: a DIAL application-type schema (`$schema: https://dial.epam.com/application_type_schemas/schema#`) with display name "OpenAPI to MCP" and the four configuration properties described in [Part 2](#configuration-fields). The endpoint is served on `MCP_PORT` alongside `/health` and `/ready`, and the schema is static: it does not depend on any application's configuration.
+The response is the contents of [`application_schema.json`](../src/dial_openapi_to_mcp/application_schema.json) as `application/json`: a DIAL application-type schema (`$schema: https://dial.epam.com/application_type_schemas/schema#`) with display name "OpenAPI to MCP" and the five configuration properties described in [Part 2](#configuration-fields). The endpoint is served on `MCP_PORT` alongside `/health` and `/ready`, and the schema is static: it does not depend on any application's configuration.
 
 ```bash
 curl http://localhost:<MCP_PORT>/v1/configuration-support/application-schema
@@ -90,16 +90,20 @@ An application of the type registered in Part 1 carries the target API's configu
 |---|---|
 | `name`, `display_name`, `display_version` | Identity of the application as DIAL shows it. |
 | `application_type_schema_id` | The `$id` of the Application Runner this application is created from, for example `https://<dial-host>/openapi_2_mcp`. |
-| `application_properties` | The configuration: `openapi`, `base_url`, `extra_headers`, `external_service`. |
+| `application_properties` | The configuration: `openapi` or `openapi_url`, `base_url`, `extra_headers`, `external_service`. |
 | `external_services` | Map of external-service entries, keyed by name. See [External services](#external-services). |
 
 ### Configuration fields
 
-The configuration form is generated from [`application_schema.json`](../src/dial_openapi_to_mcp/application_schema.json) and has four fields, described below in the order they appear.
+The configuration form is generated from [`application_schema.json`](../src/dial_openapi_to_mcp/application_schema.json) and has five fields, described below in the order they appear.
 
-#### `openapi` — OpenAPI Spec (required)
+#### `openapi` — OpenAPI Spec (required unless `openapi_url` is set)
 
-Provide the OpenAPI 3.x document for the target API. Swagger 2.0 documents are accepted too; the bridge converts them to OpenAPI 3.0 automatically. This is the only required field — every tool the application exposes is generated from the operations in this document.
+Provide the OpenAPI 3.x document for the target API, as a JSON/YAML object or as JSON/YAML text. Swagger 2.0 documents are accepted too; the bridge converts them to OpenAPI 3.0 automatically. Every tool the application exposes is generated from the operations in this document. Either `openapi` or `openapi_url` must be set; an inline `openapi` takes precedence.
+
+#### `openapi_url` — OpenAPI Spec URL (optional)
+
+The URL of the target API's OpenAPI 3.x or Swagger 2.0 document (JSON or YAML), used when no inline `openapi` is set. The bridge fetches it anonymously and caches it. Pin `base_url` when you use it: otherwise the fetched document's `servers` entry decides where tool calls are sent. Protected schema endpoints need the operator to set `OPENAPI_FETCH_SEND_AUTH=true`. See [CONFIGURATION.md § OpenAPI spec by URL](../CONFIGURATION.md#openapi-spec-by-url).
 
 #### `base_url` — Base URL (optional)
 

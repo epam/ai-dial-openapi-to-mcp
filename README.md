@@ -10,9 +10,9 @@ OpenAPI to MCP is a DIAL-compatible bridge that creates MCP tools from a client-
 
 ## Quick highlights
 
-- Creates MCP tools dynamically from OpenAPI 3.x JSON or YAML.
+- Creates MCP tools dynamically from OpenAPI 3.x or Swagger 2.0 JSON or YAML, supplied inline or by URL (`openapi_url`).
 - Supports optional `x-mcp` names, descriptions, and parameter descriptions.
-- Converts Swagger 2.0 documents to OpenAPI 3.0 through `openapi_convert`.
+- Converts Swagger 2.0 documents to OpenAPI 3.0 automatically, or on demand through `openapi_convert`.
 - Resolves DIAL external-service credentials per request and fails closed when resolution fails.
 - Controls forwarded headers through an operator-configured block list and optional allowlist.
 - Keeps all forwarded header values and credentials request-scoped; cached entries contain no header values.

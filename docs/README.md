@@ -10,6 +10,9 @@ This folder contains technical documentation for OpenAPI to MCP.
 | [Architecture](architecture.md) | Request lifecycle, trust boundaries, cache ownership, and service components. |
 | [Security](security.md) | Outbound policy, credentials, header forwarding, and deployment assumptions. |
 | [Testing](testing.md) | Unit, policy, integration, and container verification. |
+| [Path parameters](path-parameters.md) | How path parameters are encoded and when `/` is kept. |
+| [File uploads](file-uploads.md) | Sending `multipart/form-data` file parts. |
+| [Responses](responses.md) | How HTTP responses become MCP tool results and output validation. |
 
 ## Related Documentation
 
