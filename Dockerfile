@@ -20,7 +20,7 @@ FROM python:3.13-alpine AS runtime
 
 # Same reasoning as the builder venv: the base image's system pip (and its vendored
 # msgpack/setuptools) is unused at runtime and only present via ensurepip.
-RUN apk update && apk upgrade --no-cache libcrypto3 libssl3 libexpat zlib musl musl-utils && \
+RUN apk update && apk upgrade --no-cache libcrypto3 libssl3 libexpat zlib musl musl-utils busybox busybox-binsh ssl_client && \
     apk add --no-cache ca-certificates wget && \
     python -m pip uninstall --yes pip
 
